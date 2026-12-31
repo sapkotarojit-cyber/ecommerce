@@ -12,6 +12,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -21,6 +22,12 @@ class OrdersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with([
+                'user',
+                'dokan',
+                'shippingAddress',
+                'orderItems.varient',
+            ]))
             ->defaultSort('created_at', 'desc')
 
             ->columns([
@@ -60,17 +67,73 @@ class OrdersTable
                     ->square()
                     ->defaultImageUrl(url('/images/placeholder.png')),
 
+                ImageColumn::make('product_image')
+                    ->label('Image')
+                    ->state(function (Order $record): ?string {
+                        $orderItem = $record->orderItems->first();
+                        $variant = $orderItem?->varient;
+
+                        $path = null;
+
+                        if ($variant && ! empty($variant->images)) {
+                            $images = $variant->images;
+
+                            if (is_string($images)) {
+                                $decoded = json_decode($images, true);
+                                if (is_array($decoded)) {
+                                    $images = $decoded;
+                                }
+                            }
+
+                            $path = is_array($images) ? ($images[0] ?? null) : $images;
+                        }
+
+                        if (blank($path)) {
+                            $path = $record->walkin_image;
+                        }
+
+                        if (blank($path) || ! is_string($path)) {
+                            return null;
+                        }
+
+                        $path = ltrim($path, '/');
+                        $path = preg_replace('#^(storage|public)/#', '', $path);
+
+                        return filled($path) ? $path : null;
+                    })
+                    ->disk('public')
+                    ->square()
+                    ->defaultImageUrl(url('/images/placeholder.png')),
                 // Tracking Number
                 TextColumn::make('tracking_number')
                     ->label('Tracking Number')
                     ->searchable()
                     ->sortable(),
 
-                // Customer
-                TextColumn::make('user.name')
+                // Customer (registered user or guest name/email)
+                TextColumn::make('customer_display')
                     ->label('Customer')
-                    ->searchable()
-                    ->sortable(),
+                    ->state(function (Order $record): string {
+                        $name = method_exists($record, 'recipientName')
+                            ? $record->recipientName()
+                            : ($record->user?->name ?: ($record->guest_name ?: 'Walk-in Customer'));
+
+                        if ($record->user_id === null && filled($record->guest_email)) {
+                            return "{$name} ({$record->guest_email})";
+                        }
+
+                        return $name;
+                    })
+                    ->searchable(query: function (Builder $query, string $search): Builder {
+                        return $query->where(function (Builder $q) use ($search): void {
+                            $q->whereHas('user', fn (Builder $uq) => $uq->where('name', 'like', "%{$search}%"))
+                                ->orWhere('guest_name', 'like', "%{$search}%")
+                                ->orWhere('guest_email', 'like', "%{$search}%");
+                        });
+                    })
+                    ->sortable(query: function (Builder $query, string $direction): Builder {
+                        return $query->orderBy('guest_name', $direction);
+                    }),
 
                 // Vendor
                 TextColumn::make('dokan.company_name')
@@ -81,6 +144,27 @@ class OrdersTable
                 // Shipping Address
                 TextColumn::make('shippingAddress.full_address')
                     ->label('Shipping Address')
+                    ->state(function (Order $record): string {
+                        $shipping = $record->shippingAddress;
+
+                        if (! $shipping) {
+                            return 'Walk-in / No Shipping';
+                        }
+
+                        if (filled($shipping->full_address)) {
+                            return (string) $shipping->full_address;
+                        }
+
+                        return implode(', ', array_filter([
+                            $shipping->name,
+                            $shipping->phone,
+                            $shipping->address,
+                            $shipping->landmark,
+                            $shipping->region,
+                        ])) ?: 'Walk-in / No Shipping';
+                    })
+                    ->badge(fn (Order $record): bool => $record->shippingAddress === null)
+                    ->color(fn (Order $record): string => $record->shippingAddress === null ? 'gray' : 'primary')
                     ->wrap()
                     ->limit(60),
 
@@ -141,27 +225,14 @@ class OrdersTable
                 //
             ])
             ->recordActions([
-                /*
-                 * VIEW PAYMENT RECEIPT
-                 */
                 Action::make('viewReceipt')
                     ->label('Receipt')
                     ->icon('heroicon-o-document-magnifying-glass')
                     ->color('info')
-                    ->visible(fn (Order $record) =>
-                        filled($record->payment_receipt)
-                    )
-                    ->url(fn (Order $record) =>
-                        asset('storage/' . $record->payment_receipt)
-                    )
+                    ->visible(fn (Order $record) => filled($record->payment_receipt))
+                    ->url(fn (Order $record) => asset('storage/' . $record->payment_receipt))
                     ->openUrlInNewTab(),
 
-                /*
-                 * APPROVE BANK PAYMENT
-                 *
-                 * The email is sent after the entire payment group
-                 * has become paid and the database transaction commits.
-                 */
                 Action::make('approvePayment')
                     ->label('Approve Payment')
                     ->icon('heroicon-o-check-circle')
@@ -171,126 +242,95 @@ class OrdersTable
                     ->modalDescription(
                         'Approve this bank transfer? The order will be marked as paid and confirmed.'
                     )
-                    ->visible(fn (Order $record) =>
-                        $record->payment_method === 'bank'
+                    ->visible(fn (Order $record) => $record->payment_method === 'bank'
                         && $record->payment_status === 'pending'
-                        && filled($record->payment_receipt)
-                    )
+                        && filled($record->payment_receipt))
                     ->action(function (Order $record): void {
-                        $result = DB::transaction(
-                            function () use ($record): array {
-                                $orders = Order::query()
-                                    ->where('user_id', $record->user_id)
-                                    ->where(
-                                        'payment_group_id',
-                                        $record->payment_group_id
-                                    )
-                                    ->orderBy('id')
-                                    ->lockForUpdate()
-                                    ->get();
+                        $approvedOrderIds = [];
 
-                                if ($orders->isEmpty()) {
-                                    throw new \RuntimeException(
-                                        'Payment group not found.'
-                                    );
+                        DB::transaction(function () use ($record, &$approvedOrderIds): void {
+                            $query = Order::query()
+                                ->orderBy('id')
+                                ->lockForUpdate();
+
+                            if (filled($record->payment_group_id)) {
+                                $query->where('payment_group_id', $record->payment_group_id);
+
+                                if ($record->user_id !== null) {
+                                    $query->where('user_id', $record->user_id);
                                 }
-
-                                $target = $orders->firstWhere(
-                                    'id',
-                                    $record->id
-                                );
-
-                                if (! $target) {
-                                    throw new \RuntimeException(
-                                        'Order not found in its payment group.'
-                                    );
-                                }
-
-                                if ($target->payment_method !== 'bank') {
-                                    throw new \RuntimeException(
-                                        'This is not a bank-transfer order.'
-                                    );
-                                }
-
-                                if ($target->payment_status === 'paid') {
-                                    return [
-                                        'newly_approved' => false,
-                                        'group_fully_paid' => $orders->every(
-                                            fn (Order $order) =>
-                                                $order->payment_status === 'paid'
-                                        ),
-                                    ];
-                                }
-
-                                if (
-                                    $target->payment_status !== 'pending'
-                                    || ! filled($target->payment_receipt)
-                                ) {
-                                    throw new \RuntimeException(
-                                        'This order is not eligible for approval.'
-                                    );
-                                }
-
-                                $groupWasFullyPaid = $orders->every(
-                                    fn (Order $order) =>
-                                        $order->payment_status === 'paid'
-                                );
-
-                                // Approve and deduct only this vendor order.
-                                // Other orders in the payment group may
-                                // still be awaiting their own approval.
-                                $inventory = app(OrderInventoryService::class);
-                                $inventory->deductForPayment($target);
-                                $inventory->removePurchasedCartItems($target);
-
-                                $target->payment_status = 'paid';
-                                $target->order_status = 'confirmed';
-                                $target->save();
-
-                                $orders = Order::query()
-                                    ->where('user_id', $target->user_id)
-                                    ->where(
-                                        'payment_group_id',
-                                        $target->payment_group_id
-                                    )
-                                    ->orderBy('id')
-                                    ->get();
-
-                                return [
-                                    'newly_approved' => true,
-                                    'group_fully_paid' => $orders->isNotEmpty()
-                                        && $orders->every(
-                                            fn (Order $order) =>
-                                                $order->payment_status === 'paid'
-                                        ),
-                                    'group_was_fully_paid' => $groupWasFullyPaid,
-                                    'user_id' => $target->user_id,
-                                    'payment_group_id' =>
-                                        $target->payment_group_id,
-                                ];
+                            } else {
+                                $query->where('id', $record->id);
                             }
-                        );
 
+                            $orders = $query->get();
+
+                            if ($orders->isEmpty()) {
+                                throw new \RuntimeException('Payment group not found.');
+                            }
+
+                            $target = $orders->firstWhere('id', $record->id);
+
+                            if (! $target) {
+                                throw new \RuntimeException('Order not found in its payment group.');
+                            }
+
+                            if ($target->payment_method !== 'bank') {
+                                throw new \RuntimeException('This is not a bank-transfer order.');
+                            }
+
+                            if ($target->payment_status === 'paid') {
+                                return;
+                            }
+
+                            if ($target->payment_status !== 'pending' || ! filled($target->payment_receipt)) {
+                                throw new \RuntimeException('This order is not eligible for approval.');
+                            }
+
+                            $inventory = app(OrderInventoryService::class);
+                            $inventory->deductForPayment($target);
+                            $inventory->removePurchasedCartItems($target);
+
+                            $target->payment_status = 'paid';
+                            $target->status = 'confirmed';
+                            $target->save();
+
+                            $approvedOrderIds[] = $target->id;
+                        });
+
+                        if ($approvedOrderIds !== []) {
+                            $approvedOrder = Order::with(['user', 'dokan', 'orderItems.product', 'orderItems.varient'])
+                                ->find($approvedOrderIds[0]);
+
+                            $recipient = $approvedOrder
+                                ? (method_exists($approvedOrder, 'recipientEmail')
+                                    ? $approvedOrder->recipientEmail()
+                                    : ($approvedOrder->user?->email ?: $approvedOrder->guest_email))
+                                : null;
+
+                            if ($approvedOrder && filled($recipient)) {
+                                try {
+                                    Mail::to($recipient)->queue(new PaymentSuccessfulMail($approvedOrder));
+                                } catch (\Throwable $e) {
+                                    Log::warning('Failed to queue payment approval email', [
+                                        'order_id' => $approvedOrder->id,
+                                        'recipient' => $recipient,
+                                        'error' => $e->getMessage(),
+                                    ]);
+                                }
+                            }
+                        }
                     })
-                    ->successNotificationTitle(
-                        'Payment approved successfully'
-                    ),
+                    ->successNotificationTitle('Payment approved successfully'),
 
-                /*
-                 * REJECT PAYMENT
-                 */
                 Action::make('rejectPayment')
                     ->label('Reject Payment')
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
                     ->requiresConfirmation()
                     ->modalHeading('Reject Payment')
-                    ->modalDescription(
-                        'Are you sure you want to reject this payment?'
-                    )
-                    ->visible(fn (Order $record) =>
-                        $record->payment_status === 'pending'
-                    )
+                    ->modalDescription('Are you sure you want to reject this payment?')
+                    ->visible(fn (Order $record) => $record->payment_status === 'pending')
                     ->action(function (Order $record): void {
                         $record->update([
                             'payment_status' => 'failed',
@@ -298,7 +338,6 @@ class OrdersTable
                     })
                     ->successNotificationTitle('Payment rejected'),
 
-                // NORMAL EDIT
                 EditAction::make(),
             ])
             ->toolbarActions([

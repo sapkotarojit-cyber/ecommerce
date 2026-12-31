@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Empireinnovation - Multi-Vendor Marketplace')
-<title>Home - EmpireInnovation</title>
+@section('title', 'NepStride - Multi-Vendor Marketplace')
+<title>Home - NepStride</title>
 
 
 @section('content')
@@ -48,7 +48,7 @@
 
                         <i class="fas fa-store mr-2"></i>
 
-                        Sell on Empire
+                        Sell on NepStride
 
                     </a>
 
@@ -231,7 +231,7 @@
                         $vendorName =
                             $product->dokan->company_name
                             ?? $product->dokan->name
-                            ?? 'Empire';
+                            ?? 'nepstrie';
 
                     @endphp
 

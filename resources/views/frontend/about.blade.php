@@ -1,15 +1,15 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'About Us - Empireinnovation PVT. LTD')
-<title>About Us - EmpireInnovation</title>
+@section('title', 'About Us - NepStride PVT. LTD')
+<title>About Us - NepStride</title>
 
 @section('content')
 <!-- Hero Header -->
 <div class="bg-gradient-to-r from-[#0f1a3a] to-[#1e293b] text-white py-16">
     <div class="container mx-auto px-4 text-center">
-        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">About Empire innovation</h1>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">About Nep Stride</h1>
         <p class="text-lg text-[#c9a84c] max-w-2xl mx-auto font-medium">
-            Empowering medical sellers, surgical suppliers, and healthcare institutions through a unified e-commerce platform.
+            Empowering shoes, sellers through a unified e-commerce platform.
         </p>
     </div>
 </div>
@@ -21,10 +21,10 @@
         <div>
             <h2 class="text-3xl font-bold text-[#0f1a3a] mb-4">Who We Are</h2>
             <p class="text-gray-600 leading-relaxed mb-4">
-                <strong>Empireinnovation PVT. LTD</strong> is a premier multi-seller marketplace tailored specifically for medical, surgical, and healthcare equipment. We connect verified vendors directly with hospitals, clinics, and individual healthcare professionals.
+                <strong>NepStride PVT. LTD</strong> is a premier multi-seller marketplace tailored specifically shoes. We connect verified vendors directly 
             </p>
             <p class="text-gray-600 leading-relaxed">
-                By bridging the gap between trusted manufacturers and healthcare providers, we simplify procurement, streamline delivery, and maintain strict quality standards.
+                By bridging the gap between trusted manufacturers , we simplify procurement, streamline delivery, and maintain strict quality standards.
             </p>
         </div>
         <div class="bg-gray-50 border border-gray-100 p-8 rounded-2xl shadow-sm text-center">
@@ -35,7 +35,7 @@
             </div>
             <h3 class="text-xl font-bold text-[#0f1a3a] mb-2">Our Core Mission</h3>
             <p class="text-sm text-gray-500">
-                To modernize medical procurement across Nepal by offering high-grade equipment, transparent pricing, and fast delivery for healthcare professionals.
+               shoes
             </p>
         </div>
     </div>
@@ -55,7 +55,7 @@
                 <i class="fas fa-boxes text-xl"></i>
             </div>
             <h3 class="font-bold text-[#0f1a3a] text-lg mb-2">Wide Inventory</h3>
-            <p class="text-sm text-gray-500">From everyday disposable surgical gear to advanced medical diagnostic machinery.</p>
+            <p class="text-sm text-gray-500">From everyday disposable surgical gear to advanced
         </div>
 
         <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center">
@@ -63,7 +63,7 @@
                 <i class="fas fa-[#c9a84c] fa-truck-fast text-xl"></i>
             </div>
             <h3 class="font-bold text-[#0f1a3a] text-lg mb-2">Reliable Logistics</h3>
-            <p class="text-sm text-gray-500">Fast nationwide tracking and delivery to ensure critical medical supplies arrive on time.</p>
+            <p class="text-sm text-gray-500">Fast nationwide tracking and delivery to ensure arrive on time.</p>
         </div>
     </div>
 
@@ -71,7 +71,7 @@
     <div class="bg-[#0f1a3a] text-white rounded-2xl p-8 md:p-12 text-center">
         <h2 class="text-2xl md:text-3xl font-bold mb-3">Are you a Medical Equipment Supplier?</h2>
         <p class="text-gray-300 text-sm max-w-xl mx-auto mb-6">
-            Grow your business by reaching thousands of healthcare buyers across Nepal. Register your vendor shop today.
+            Grow your business by reaching thousands of shoes buyers across Nepal. Register your vendor shop today.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
             <a href="{{ route('dokan_registration') }}" class="px-6 py-3 bg-[#c9a84c] text-[#0f1a3a] font-bold rounded-lg hover:bg-white transition-all">

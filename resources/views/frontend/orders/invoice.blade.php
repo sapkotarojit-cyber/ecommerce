@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Invoice #' . $order->id . ' - Empireinnovation')
-<title>Order - EmpireInnovation</title>
+@section('title', 'Invoice #' . $order->id . ' - NepStride')
+<title>Order - NepStride</title>
 
 @section('content')
 <div class="container mx-auto px-4 py-8 max-w-4xl">
@@ -24,7 +24,7 @@
                 <p class="text-sm text-gray-500 mt-1">Tracking: {{ $order->tracking_number }}</p>
             </div>
             <div class="mt-4 md:mt-0 text-left md:text-right">
-                <h2 class="text-lg font-bold text-[#0f1a3a]">Empireinnovation</h2>
+                <h2 class="text-lg font-bold text-[#0f1a3a]">NepStride</h2>
                 <p class="text-sm text-gray-500">Official Order Invoice</p>
                 <p class="text-sm text-gray-500">Date: {{ $order->created_at->format('M d, Y') }}</p>
             </div>
@@ -98,7 +98,7 @@
 
         <!-- Footer Note -->
         <div class="mt-12 border-t pt-6 text-center text-xs text-gray-400">
-            <p>Thank you for shopping with Empireinnovation! If you have any questions, please contact support.</p>
+            <p>Thank you for shopping with NepStride! If you have any questions, please contact support.</p>
         </div>
     </div>
 </div>

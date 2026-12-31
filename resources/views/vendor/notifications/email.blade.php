@@ -10,7 +10,7 @@
 
         <div style="background:#1a2a6c;padding:25px;text-align:center;">
             <h1 style="margin:0;color:#fff;font-size:24px;">
-                EmpireInnovation
+                NepStride
             </h1>
         </div>
 
@@ -40,13 +40,13 @@
 
             <p style="color:#777;margin-top:30px;">
                 Regards,<br>
-                <strong style="color:#1a2a6c;">EmpireInnovation</strong>
+                <strong style="color:#1a2a6c;">NepStride</strong>
             </p>
         </div>
 
         <div style="background:#fafafa;border-top:1px solid #eee;padding:18px;text-align:center;">
             <p style="margin:0;color:#999;font-size:12px;">
-                © {{ date('Y') }} EmpireInnovation. All rights reserved.
+                © {{ date('Y') }} NepStride. All rights reserved.
             </p>
         </div>
 

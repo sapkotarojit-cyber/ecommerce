@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vendor Application Rejected - Empireinnovation</title>
+    <title>Vendor Application Rejected - NepStride</title>
 </head>
 
 <body style="
@@ -42,8 +42,8 @@
                 justify-content:center;
             ">
                 <img
-                    src="{{ $message->embed(public_path('images/logo5.png')) }}"
-                    alt="Empire Innovation"
+                    src="{{ $message->embed(public_path('images/logo1.png')) }}"
+                    alt="Nep Stride"
                     width="160"
                     style="
                         width:160px;
@@ -94,7 +94,7 @@
             margin:10px 0;
         ">
             Thank you for your interest in becoming a vendor with
-            <strong>Empireinnovation PVT. LTD</strong>.
+            <strong>NepStride PVT. LTD</strong>.
         </p>
 
 
@@ -242,7 +242,7 @@
             Best regards,<br>
 
             <strong style="color:#1a2a6c;">
-                Empireinnovation PVT. LTD
+                NepStride PVT. LTD
             </strong>
         </p>
 
@@ -262,7 +262,7 @@
             color:#1a2a6c;
             font-weight:600;
         ">
-            Empireinnovation
+            NepStride
             <span style="color:#c9a84c;">
                 PVT. LTD
             </span>
@@ -283,7 +283,7 @@
             color:#888;
             font-size:12px;
         ">
-            © {{ date('Y') }} Empireinnovation PVT. LTD.
+            © {{ date('Y') }} NepStride PVT. LTD.
             All rights reserved.
         </p>
 

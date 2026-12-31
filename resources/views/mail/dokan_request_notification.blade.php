@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Vendor Registration - Empireinnovation</title>
+    <title>New Vendor Registration - NepStride</title>
 </head>
 
 <body style="
@@ -42,8 +42,8 @@
                 justify-content:center;
             ">
                 <img
-                    src="{{ $message->embed(public_path('images/logo5.png')) }}"
-                    alt="Empire Innovation"
+                    src="{{ $message->embed(public_path('images/logo1.png')) }}"
+                    alt="Nep Stride"
                     width="160"
                     style="
                         width:160px;
@@ -336,7 +336,7 @@
             color:#1a2a6c;
             font-weight:600;
         ">
-            Empireinnovation
+            NepStride
             <span style="color:#c9a84c;">
                 PVT. LTD
             </span>
@@ -357,7 +357,7 @@
             color:#888;
             font-size:12px;
         ">
-            © {{ date('Y') }} Empireinnovation PVT. LTD.
+            © {{ date('Y') }} NepStride PVT. LTD.
             All rights reserved.
         </p>
 

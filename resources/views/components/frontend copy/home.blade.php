@@ -12,18 +12,16 @@
                 <div class="animate-fadeInUp">
                     <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm mb-6">
                         <span>🏥</span>
-                        <span>Empire Innovation PVT.LTD</span>
+                        <span>Nep Stride PVT.LTD</span>
                     </div>
                     <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-                        Premium <span class="text-[#c9a84c]">Surgical Supplies</span> for Healthcare Excellence
-                    </h1>
+                        Premium <span class="text-[#c9a84c]">Shoes Supplies</span> 
                     <p class="text-lg mb-6 text-sky-100">
-                        Trusted by 500+ healthcare institutions. Get premium surgical instruments, medical equipment, and supplies directly from verified sellers.
+                        Trusted by 500+
                     </p>
                     <div class="flex flex-wrap gap-3 mb-6">
-                        <span class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center gap-1.5">📞 9860276013</span>
                         <span class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center gap-1.5">📞 9818584007</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center gap-1.5">✉️ empireinnovation2025@gmail.com</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center gap-1.5">✉️ nepstride@gmail.com</span>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-4">
                         <a href="{{ route('products') }}" class="bg-[#c9a84c] hover:bg-[#b08e35] text-[#0f1a3a] px-8 py-3 rounded-full font-semibold transition-all transform hover:scale-105 text-center shadow-lg">
@@ -50,16 +48,16 @@
                 <div class="hidden md:block animate-fadeInRight">
                     <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20 shadow-2xl">
                         <div class="text-7xl mb-4 animate-float">🏥</div>
-                        <p class="text-2xl font-bold">Empire Innovation</p>
+                        <p class="text-2xl font-bold">Nep Stride</p>
                         <p class="text-sm text-sky-200">PVT.LTD</p>
-                        <p class="text-sm text-sky-200 mt-2">Surgical & Medical Supplies</p>
+                        <p class="text-sm text-sky-200 mt-2">Shoes Supplies</p>
                         <div class="mt-4 flex justify-center gap-4 text-xs">
                             <span class="bg-emerald-500/30 text-emerald-200 px-3 py-1 rounded-full font-medium">ISO Certified</span>
                             <span class="bg-emerald-500/30 text-emerald-200 px-3 py-1 rounded-full font-medium">FDA Approved</span>
                         </div>
                         <div class="mt-6 text-xs text-sky-200 space-y-1">
-                            <p>📞 +977 9860276013 / 9818584007</p>
-                            <p>✉️ empireinnovation2025@gmail.com</p>
+                            <p>📞 +977 9818584007</p>
+                            <p>✉️ nepstride@gmail.com</p>
                         </div>
                     </div>
                 </div>
@@ -75,17 +73,14 @@
                     Our <span class="gradient-text">Trusted Sellers</span>
                 </h2>
                 <p class="text-slate-600 max-w-2xl mx-auto">
-                    Verified surgical and medical suppliers with high-quality certified equipment
+                    All Kind Of Shoes Available Here
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @php
                     $sellers = [
-                        ['name' => 'MediTech Solutions', 'logo' => '🏥', 'products' => 345, 'rating' => 4.9, 'status' => 'approved', 'location' => 'Kathmandu'],
-                        ['name' => 'Surgical Innovations', 'logo' => '🔬', 'products' => 289, 'rating' => 4.8, 'status' => 'approved', 'location' => 'Pokhara'],
-                        ['name' => 'HealthCare Supplies', 'logo' => '💉', 'products' => 198, 'rating' => 4.7, 'status' => 'approved', 'location' => 'Lalitpur'],
-                        ['name' => 'MediEquip Nepal', 'logo' => '⚕️', 'products' => 156, 'rating' => 4.6, 'status' => 'pending', 'location' => 'Chitwan'],
+                        ['name' => 'NepStride Nepal', 'logo' => '⚕️', 'products' => 156, 'rating' => 4.6, 'status' => 'pending', 'location' => 'Chitwan'],
                     ];
                 @endphp
 

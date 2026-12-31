@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dokan Approval - Empireinnovation</title>
+    <title>Dokan Approval - NepStride</title>
 </head>
 
 <body style="
@@ -42,8 +42,8 @@
                 justify-content:center;
             ">
                 <img
-                    src="{{ $message->embed(public_path('images/logo5.png')) }}"
-                    alt="Empire Innovation"
+                    src="{{ $message->embed(public_path('images/logo1.png')) }}"
+                    alt="Nep Stride"
                     width="160"
                     style="
                         width:160px;
@@ -229,7 +229,7 @@
                 Best regards,<br>
 
                 <strong style="color:#1a2a6c;">
-                    Empireinnovation PVT. LTD
+                    NepStride PVT. LTD
                 </strong>
             </p>
 
@@ -249,7 +249,7 @@
                 color:#1a2a6c;
                 font-weight:600;
             ">
-                Empireinnovation
+                NepStride
                 <span style="color:#c9a84c;">
                     PVT. LTD
                 </span>
@@ -283,7 +283,7 @@
                 &nbsp;|&nbsp;
 
                 <a
-                    href="mailto:support@empireinnovation.com"
+                    href="mailto:nepstride@gmail.com"
                     style="
                         color:#1a2a6c;
                         text-decoration:none;

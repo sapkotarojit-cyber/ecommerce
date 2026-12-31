@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Register - Empireinnovation')
-<title>Register - EmpireInnovation</title>
+@section('title', 'Register - NepStride')
+<title>Register - NepStride</title>
 
 @section('content')
 <section class="py-12 md:py-20">
@@ -12,7 +12,7 @@
                     <i class="fas fa-user-plus text-3xl text-[#c9a84c]"></i>
                 </div>
                 <h2 class="text-2xl font-bold text-[#1a2a6c]">Create an Account</h2>
-                <p class="text-gray-500 text-sm mt-1">Join Empireinnovation today</p>
+                <p class="text-gray-500 text-sm mt-1">Join NepStride today</p>
             </div>
 
             <!-- Google Registration -->

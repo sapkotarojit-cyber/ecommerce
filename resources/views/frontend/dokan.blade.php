@@ -1,8 +1,8 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Become a Vendor - Empireinnovation')
+@section('title', 'Become a Vendor - NepStride')
 
-<title>Dokan - EmpireInnovation</title>
+<title>Dokan - NepStride</title>
 
 
 @section('content')
@@ -15,7 +15,7 @@
         <i class="fas fa-store text-2xl text-[#c9a84c]"></i>
     </div>
     <h1 class="text-2xl font-bold text-[#1a2a6c]">Become a Vendor</h1>
-    <p class="text-gray-500 mt-1">Start selling on Empireinnovation marketplace</p>
+    <p class="text-gray-500 mt-1">Start selling on NepStride marketplace</p>
 </div>
 
 @if(session('success'))

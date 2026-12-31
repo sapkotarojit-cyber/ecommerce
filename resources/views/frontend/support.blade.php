@@ -1,13 +1,13 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Customer Support - Empireinnovation')
-<title>Customer Support - EmpireInnovation</title>
+@section('title', 'Customer Support - NepStride')
+<title>Customer Support - NepStride</title>
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 py-12">
     <div class="text-center mb-10">
         <h1 class="text-3xl font-bold text-[#0f1a3a]">How can we help you?</h1>
-        <p class="text-gray-500 mt-2">Get in touch with the Empireinnovation support team.</p>
+        <p class="text-gray-500 mt-2">Get in touch with the NepStride support team.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
@@ -18,9 +18,9 @@
                     <i class="fas fa-envelope text-xl"></i>
                 </div>
                 <h3 class="font-semibold text-gray-800">Email Us</h3>
-                <p class="text-sm text-gray-500 mt-1 break-all">empireinnovation2025@gmail.com</p>
+                <p class="text-sm text-gray-500 mt-1 break-all">NepStride@gmail.com</p>
             </div>
-            <a href="mailto:empireinnovation2025@gmail.com" class="mt-4 inline-block text-sm text-[#c9a84c] font-medium hover:underline">
+            <a href="mailto:NepStride@gmail.com" class="mt-4 inline-block text-sm text-[#c9a84c] font-medium hover:underline">
                 Send Email &rarr;
             </a>
         </div>
@@ -34,7 +34,7 @@
                 <h3 class="font-semibold text-gray-800">WhatsApp</h3>
                 <p class="text-sm text-gray-500 mt-1">Instant Chat Support</p>
             </div>
-            <a href="https://wa.me/1234567890?text=Hello%20Empireinnovation%20Support" target="_blank" class="mt-4 inline-block text-sm text-[#25D366] font-medium hover:underline">
+            <a href="https://wa.me/1234567890?text=Hello%20NepStride%20Support" target="_blank" class="mt-4 inline-block text-sm text-[#25D366] font-medium hover:underline">
                 Chat on WhatsApp &rarr;
             </a>
         </div>

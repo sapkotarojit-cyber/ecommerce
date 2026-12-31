@@ -7,11 +7,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     
     <!-- Clean Favicon Definitions -->
-    <link rel="icon" type="image/png" href="{{ asset('logo1.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('logo1.png') }}">
-    <link rel="shortcut icon" href="{{ asset('logo1.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo.png') }}">
+    <link rel="shortcut icon" href="{{ asset('logo.png') }}">
 
-    <meta name="description" content="Shop medical and surgical supplies from thousands of trusted sellers on Empire Innovation">
+    <meta name="description" content="Shop shoes from thousands of trusted sellers on Nep Stride">
          
     
     <!-- Fonts -->

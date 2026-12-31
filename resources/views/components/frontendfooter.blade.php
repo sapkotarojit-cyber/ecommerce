@@ -6,7 +6,7 @@
             <div class="col-span-1 md:col-span-2 lg:col-span-1">
                 <div class="mb-4">
                     <a href="{{ route('home') }}" class="inline-block h-12">
-                        <img src="{{ asset('images/logo5.png') }}" alt="Empire Innovation" class="h-full w-auto object-contain">
+                        <img src="{{ asset('images/logo1.png') }}" alt="Nep Stride" class="h-full w-auto object-contain">
                     </a>
                 </div>
                 <p class="text-sm text-white/70 leading-relaxed">
@@ -52,15 +52,15 @@
                 <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Contact</h3>
                 <ul class="space-y-2 text-sm text-white/70">
                     <li><i class="fas fa-map-marker-alt text-[#c9a84c] w-5"></i> Kathmandu, Nepal</li>
-                    <li><i class="fas fa-phone text-[#c9a84c] w-5"></i> +977-1-4444444</li>
-                    <li><i class="fas fa-envelope text-[#c9a84c] w-5"></i> info@empireinnovation.com</li>
+                    <li><i class="fas fa-phone text-[#c9a84c] w-5"></i> +977 9818584007</li>
+                    <li><i class="fas fa-envelope text-[#c9a84c] w-5"></i> nepstride@gmail.com</li>
                 </ul>
             </div>
         </div>
         
         <!-- Bottom Bar -->
         <div class="border-t border-white/10 mt-8 pt-6 text-center text-sm text-white/60">
-            <p>&copy; {{ date('Y') }} Empireinnovation PVT. LTD. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} NepStride PVT. LTD. All rights reserved.</p>
         </div>
     </div>
 </footer>

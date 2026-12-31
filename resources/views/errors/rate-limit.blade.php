@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Too Many Requests - EmpireInnovation</title>
+    <title>Too Many Requests - NepStride</title>
 </head>
 
 <body class="min-h-screen flex items-center justify-center bg-gray-50">

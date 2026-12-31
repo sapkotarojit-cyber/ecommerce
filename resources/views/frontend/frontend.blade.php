@@ -8,7 +8,7 @@
         <div class="container-custom">
             <div class="flex items-center justify-between h-16">
                 <a href="{{ route('home') }}" class="text-xl font-bold text-primary-500">
-                    Empireinnovation
+                    NepStride
                 </a>
                 <div class="flex items-center space-x-4">
                     @auth
@@ -42,7 +42,7 @@
     <!-- Simple Footer -->
     <footer class="bg-primary-500 text-white mt-auto">
         <div class="container-custom py-6 text-center text-sm text-white/60">
-            &copy; {{ date('Y') }} Empireinnovation PVT.LTD. All rights reserved.
+            &copy; {{ date('Y') }} NepStride PVT.LTD. All rights reserved.
         </div>
     </footer>
 

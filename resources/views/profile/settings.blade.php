@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Account Settings - Empireinnovation')
-<title>Account Settings - EmpireInnovation</title>
+@section('title', 'Account Settings - NepStride')
+<title>Account Settings - NepStride</title>
 
 @section('content')
 

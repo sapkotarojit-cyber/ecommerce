@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Add New Address - Empireinnovation')
-<title>Add New Address - EmpireInnovation</title>
+@section('title', 'Add New Address - NepStride')
+<title>Add New Address - NepStride</title>
 
 @section('content')
 <section class="py-8 md:py-12">

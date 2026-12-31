@@ -15,7 +15,7 @@
             <!-- Header -->
             <div style="background:#0f1a3a; padding:28px 24px; text-align:center;">
                 <h1 style="margin:0; color:#ffffff; font-size:24px;">
-                    Empire Innovation
+                    Nep Stride
                 </h1>
             </div>
 
@@ -27,7 +27,7 @@
                 </h2>
 
                 <p style="margin:0 0 24px; font-size:16px; line-height:1.6; color:#4b5563;">
-                    We received a request to reset your Empire Innovation
+                    We received a request to reset your Nep Stride
                     account password.
                 </p>
 
@@ -43,7 +43,7 @@
                 </div>
 
                 <p style="margin:0 0 10px; font-size:14px; line-height:1.6; color:#6b7280;">
-                    Enter this code in the Empire Innovation app to continue
+                    Enter this code in the Nep Stride app to continue
                     resetting your password.
                 </p>
 
@@ -63,7 +63,7 @@
             <!-- Footer -->
             <div style="background:#f9fafb; padding:20px; text-align:center;">
                 <p style="margin:0; font-size:12px; color:#9ca3af;">
-                    © {{ date('Y') }} Empire Innovation. All rights reserved.
+                    © {{ date('Y') }} Nep Stride. All rights reserved.
                 </p>
             </div>
 

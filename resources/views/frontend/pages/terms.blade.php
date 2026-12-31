@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Terms & Conditions - EmpireInnovation')
-<title>Terms & Conditions - EmpireInnovation</title>
+@section('title', 'Terms & Conditions - NepStride')
+<title>Terms & Conditions - NepStride</title>
 
 
 @section('content')
@@ -22,7 +22,7 @@
                 1. Acceptance of Terms
             </h2>
             <p>
-                By accessing or using EmpireInnovation, you agree to comply
+                By accessing or using NepStride, you agree to comply
                 with these Terms & Conditions. If you do not agree with
                 these terms, you can try any other related websites.
             </p>
@@ -122,7 +122,7 @@
             </h2>
             <p>
                 If you have questions regarding these terms, please contact
-                EmpireInnovation through the contact information provided
+                NepStride through the contact information provided
                 on our website.
             </p>
         </section>

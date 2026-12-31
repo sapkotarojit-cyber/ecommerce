@@ -10,7 +10,7 @@
 
                 <div class="flex items-center gap-2">
                     <span class="animate-pulse">🎉</span>
-                    <span>Free Shipping on Medical & Surgical Orders Rs.2000+</span>
+                    <span>Free Shipping on Orders Rs.2000+</span>
                 </div>
 
                 <div class="hidden md:flex space-x-6">
@@ -21,7 +21,7 @@
 
                     <a href="{{ route('dokan_registration') }}"
                        class="hover:text-[#c9a84c] transition-colors">
-                        Sell on Empire Innovation
+                        Sell on Nep Stride
                     </a>
 
                     <a href="{{ route('orders.track') }}"
@@ -59,8 +59,8 @@
                       overflow-hidden">
 
                 <img
-                    src="{{ asset('images/logo2.png') }}"
-                    alt="Empire Innovation"
+                    src="{{ asset('images/logo1.png') }}"
+                    alt="Nep Stride"
                     class="!w-full !h-full !max-w-full !max-h-full object-contain"
                 >
 
@@ -79,7 +79,7 @@
                     <input
                         type="text"
                         name="search"
-                        placeholder="Search surgical supplies, equipment, or sellers..."
+                        placeholder="Search Shoes ..."
                         class="w-full px-5 py-2.5 border-2 border-gray-200 rounded-full
                                focus:outline-none focus:border-[#0f1a3a]
                                transition-all duration-300 text-sm"

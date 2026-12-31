@@ -1,8 +1,8 @@
 @extends('frontend.frontend-layout')
 
-@section('title', $product->title . ' - Empireinnovation')
+@section('title', $product->title . ' - NepStride')
 
-<title>Show Product - EmpireInnovation</title>
+<title>Show Product - NepStride</title>
 
 
 @section('content')

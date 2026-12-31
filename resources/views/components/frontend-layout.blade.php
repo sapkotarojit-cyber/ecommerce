@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Empire Innovation - Multi-Seller Marketplace</title>
-    <meta name="description" content="Shop medical and surgical supplies from thousands of trusted sellers on Empire Innovation">
+    <title>Nep Stride - Multi-Seller Marketplace</title>
+    <meta name="description" content="Shop shoes supplies from thousands of trusted sellers on Nep Stride">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>

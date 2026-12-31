@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
-        Return & Refund Status Updated - EmpireInnovation
+        Return & Refund Status Updated -Nep Stride
     </title>
 </head>
 
@@ -59,7 +59,7 @@
                                 font-weight: 700;
                             "
                         >
-                            EmpireInnovation
+                           Nep Stride
                         </h1>
 
                         <p
@@ -382,7 +382,7 @@
                             "
                         >
                             If you have any questions regarding your return or
-                            refund, please contact EmpireInnovation support.
+                            refund, please contactNep Stride support.
                         </p>
 
                     </td>
@@ -406,7 +406,7 @@
                                 line-height: 1.6;
                             "
                         >
-                            This is an automated email from EmpireInnovation.
+                            This is an automated email fromNep Stride.
                             Please do not reply directly to this email.
                         </p>
 
@@ -417,7 +417,7 @@
                                 font-size: 12px;
                             "
                         >
-                            &copy; {{ date('Y') }} EmpireInnovation
+                            &copy; {{ date('Y') }}Nep Stride
                         </p>
                     </td>
                 </tr>

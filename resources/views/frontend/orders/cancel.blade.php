@@ -2,7 +2,7 @@
 
 @section('title', 'Cancel Order - ' . ($order->tracking_number ?? $order->id))
 
-<title>Cancel Order - EmpireInnovation</title>
+<title>Cancel Order - NepStride</title>
 
 
 @section('content')

@@ -7,15 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $fillable = [
-        'user_id', 'dokan_id', 'shipping_address_id', 'total_amount', 'shipping_fee',
-        'status', 'order_status', 'payment_method', 'payment_status', 'tracking_number',
-        'payment_receipt', 'payment_transaction_id', 'payment_group_id',
-        'stock_deducted_at', 'stock_restored_at', 'cart_restored_at', 'cart_removed_at',
+        'user_id', 'guest_name', 'guest_email', 'dokan_id', 'shipping_address_id',
+        'total_amount', 'shipping_fee', 'status', 'order_status', 'payment_method',
+        'payment_status', 'tracking_number', 'payment_receipt',
+        'payment_transaction_id', 'payment_group_id', 'stock_deducted_at',
+        'stock_restored_at', 'cart_restored_at', 'cart_removed_at', 'walkin_image',
     ];
 
     protected $casts = [
         'total_amount' => 'decimal:2',
         'shipping_fee' => 'decimal:2',
+        'walkin_image' => 'array',
         'stock_deducted_at' => 'datetime',
         'stock_restored_at' => 'datetime',
         'cart_restored_at' => 'datetime',
@@ -44,4 +46,16 @@ class Order extends Model
     public function orderItems() { return $this->hasMany(OrderItem::class); }
     public function order_items() { return $this->orderItems(); }
     public function returnRequests() { return $this->hasMany(ReturnRequest::class); }
+
+    public function recipientEmail(): ?string
+    {
+        $email = $this->user?->email ?: $this->guest_email;
+
+        return filled($email) ? strtolower(trim((string) $email)) : null;
+    }
+
+    public function recipientName(): string
+    {
+        return $this->user?->name ?: ($this->guest_name ?: 'Customer');
+    }
 }

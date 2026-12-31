@@ -20,7 +20,7 @@
                 <tr>
                     <td style="background:#111827; padding:25px; text-align:center;">
                         <h1 style="margin:0; color:#ffffff; font-size:24px;">
-                            EmpireInnovation
+                            Nep Stride
                         </h1>
 
                         <p style="margin:8px 0 0; color:#d1d5db; font-size:14px;">
@@ -83,7 +83,7 @@
                         @endif
 
                         <p style="margin:0; color:#6b7280; font-size:14px; line-height:1.6;">
-                            Thank you for shopping with EmpireInnovation.
+                            Thank you for shopping with Nep Stride.
                         </p>
 
                     </td>
@@ -94,7 +94,7 @@
                     <td style="background:#f9fafb; padding:20px 30px; text-align:center;">
 
                         <p style="margin:0; color:#9ca3af; font-size:12px;">
-                            This is an automated email from EmpireInnovation.
+                            This is an automated email from Nep Stride.
                         </p>
 
                     </td>

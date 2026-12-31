@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Privacy Policy - EmpireInnovation')
-<title>Privacy Policy - EmpireInnovation</title>
+@section('title', 'Privacy Policy - NepStride')
+<title>Privacy Policy - NepStride</title>
 
 
 @section('content')
@@ -22,7 +22,7 @@
                 1. Introduction
             </h2>
             <p>
-                EmpireInnovation respects your privacy and is committed to
+                NepStride respects your privacy and is committed to
                 protecting the personal information you provide when using
                 our website and services.
             </p>
@@ -128,7 +128,7 @@
             </h2>
             <p>
                 For privacy-related questions or requests, please contact
-                EmpireInnovation using the contact information provided
+                NepStride using the contact information provided
                 on our website.
             </p>
         </section>

@@ -31,7 +31,7 @@ class DokanPanelProvider extends PanelProvider
         return $panel
             ->id('dokan')
             ->path('vendor')
-            ->favicon(asset('logo1.png'))
+            ->favicon(asset('logo.png'))
             ->login()
             ->profile()
             ->homeUrl('/')

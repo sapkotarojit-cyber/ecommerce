@@ -1,7 +1,7 @@
 @extends('frontend.frontend-layout')
 
-@section('title', 'Login - Empireinnovation')
-<title>Login - EmpireInnovation</title>
+@section('title', 'Login - NepStride')
+<title>Login - NepStride</title>
 
 @section('content')
 <section class="py-12 md:py-20">
@@ -12,7 +12,7 @@
                     <i class="fas fa-lock text-3xl text-[#c9a84c]"></i>
                 </div>
                 <h2 class="text-2xl font-bold text-[#1a2a6c]">Welcome Back</h2>
-                <p class="text-gray-500 text-sm mt-1">Sign in to your Empireinnovation account</p>
+                <p class="text-gray-500 text-sm mt-1">Sign in to your NepStride account</p>
             </div>
 
             <!-- Error Messages -->

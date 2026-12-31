@@ -38,8 +38,8 @@
                 justify-content:center;
             ">
                 <img
-                    src="{{ $message->embed(public_path('images/logo5.png')) }}"
-                    alt="Empire Innovation"
+                    src="{{ $message->embed(public_path('images/logo1.png')) }}"
+                    alt="Nep Stride"
                     width="160"
                     style="
                         width:160px;
@@ -86,7 +86,7 @@
                 line-height:1.6;
             ">
                 Thank you for registering as a vendor with
-                <strong>Empireinnovation PVT. LTD</strong>.
+                <strong>NepStride PVT. LTD</strong>.
             </p>
 
 
@@ -182,7 +182,7 @@
                 Best regards,<br>
 
                 <strong style="color:#1a2a6c;">
-                    Empireinnovation PVT. LTD
+                    NepStride PVT. LTD
                 </strong>
             </p>
 
@@ -202,7 +202,7 @@
                 color:#888;
                 font-size:12px;
             ">
-                © {{ date('Y') }} Empireinnovation PVT. LTD.
+                © {{ date('Y') }} NepStride PVT. LTD.
                 All rights reserved.
             </p>
 

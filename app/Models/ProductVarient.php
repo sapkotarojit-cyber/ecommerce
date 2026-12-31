@@ -15,6 +15,8 @@ class ProductVarient extends Model
         'discount',
         'qty',
         'images',
+        'gender',
+        'size',
     ];
 
     protected function casts(): array

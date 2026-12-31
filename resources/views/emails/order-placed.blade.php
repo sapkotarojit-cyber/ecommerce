@@ -13,7 +13,7 @@
     <!-- Header -->
     <div style="background:#1a2a6c; padding:25px; text-align:center;">
         <h1 style="color:#ffffff; margin:0;">
-            Empire Innovation
+            Nep Stride
         </h1>
 
         <p style="color:#ffffff; margin:8px 0 0;">
@@ -156,7 +156,7 @@
     <div style="background:#f1f1f1; padding:20px; text-align:center; color:#777;">
 
         <p style="margin:0;">
-            © {{ date('Y') }} Empire Innovation
+            © {{ date('Y') }} Nep Stride
         </p>
 
     </div>
