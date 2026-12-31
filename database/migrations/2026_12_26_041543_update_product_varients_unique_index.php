@@ -12,7 +12,7 @@ return new class extends Migration
             // Keep a normal index on product_id in case a foreign key relies on it
             $table->index('product_id', 'product_varients_product_id_idx');
 
-            $table->dropUnique('product_variant_product_title_unique');
+            $table->dropUnique('product_varients_product_title_unique');
 
             $table->unique(
                 ['product_id', 'title', 'size'],
@@ -25,7 +25,7 @@ return new class extends Migration
     {
         Schema::table('product_varients', function (Blueprint $table): void {
             $table->dropUnique('product_variant_product_title_size_unique');
-            $table->unique(['product_id', 'title'], 'product_variant_product_title_unique');
+            $table->unique(['product_id', 'title'], 'product_varients_product_title_unique');
             $table->dropIndex('product_varients_product_id_idx');
         });
     }
