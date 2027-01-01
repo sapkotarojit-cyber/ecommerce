@@ -4,19 +4,22 @@ namespace App\Notifications;
 
 use Filament\Facades\Filament;
 use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 
-class AdminResetPasswordNotification extends ResetPassword implements ShouldQueue
+class AdminResetPasswordNotification extends ResetPassword
 {
-    use Queueable;
-
     protected function resetUrl($notifiable): string
     {
         $panel = Filament::getPanel('admin');
 
-        return $panel->getResetPasswordUrl($notifiable, [
+        if (method_exists($panel, 'getResetPasswordUrl')) {
+            return $panel->getResetPasswordUrl($notifiable, [
+                'token' => $this->token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ]);
+        }
+
+        return route('filament.admin.auth.password-reset.reset', [
             'token' => $this->token,
             'email' => $notifiable->getEmailForPasswordReset(),
         ]);
