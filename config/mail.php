@@ -37,6 +37,10 @@ return [
 
     'mailers' => [
 
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
+
         'smtp' => [
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME'),
@@ -77,7 +81,6 @@ return [
             'transport' => 'sendmail',
             'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
         ],
-
 
         'log' => [
             'transport' => 'log',
@@ -121,7 +124,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS'),
-         'name' => env('MAIL_FROM_NAME'),
+        'name' => env('MAIL_FROM_NAME'),
     ],
 
 ];
