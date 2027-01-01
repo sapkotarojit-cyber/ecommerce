@@ -31,7 +31,7 @@ class DokanPanelProvider extends PanelProvider
         return $panel
             ->id('dokan')
             ->path('vendor')
-            ->favicon(asset('logo.png'))
+            ->favicon(asset('logo1.png'))
             ->login()
             ->profile()
             ->homeUrl('/')
@@ -50,7 +50,7 @@ class DokanPanelProvider extends PanelProvider
                     ?? $user->dokan?->store_name 
                     ?? 'Vendor';
             })
-            ->registration()
+            // ->registration()
             ->authGuard('dokan')
             ->authPasswordBroker('dokans')
             ->passwordReset()

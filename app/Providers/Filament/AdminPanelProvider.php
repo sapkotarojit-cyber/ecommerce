@@ -31,7 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->favicon(asset('logo.png'))
+            ->favicon(asset('logo1.png'))
             ->login()
             ->brandName('Nep Stride')
             ->registration(\App\Filament\Pages\Auth\Register::class)
