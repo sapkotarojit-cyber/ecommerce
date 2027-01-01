@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Admins\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Illuminate\Validation\Rules\Password;
 
 class AdminForm
 {
@@ -12,18 +13,25 @@ class AdminForm
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->required(),
+                    ->required()
+                    ->maxLength(255),
+
                 TextInput::make('email')
                     ->label('Email address')
                     ->email()
-                    ->required(),
+                    ->required()
+                    ->maxLength(255)
+                    ->unique(table: 'admins', column: 'email', ignoreRecord: true),
+
                 TextInput::make('password')
+                    ->label(fn (string $operation): string => $operation === 'edit'
+                        ? 'New Password (leave blank to keep)'
+                        : 'Password')
                     ->password()
-                    ->required(),
-                    TextInput::make('tracking_number')
-                    ->label('Tracking Number')
-                    ->disabled()
-                    ->dehydrated(false),
-                            ]);
+                    ->revealable()
+                    ->rule(Password::min(12))
+                    ->required(fn (string $operation): bool => $operation === 'create')
+                    ->dehydrated(fn (?string $state): bool => filled($state)),
+            ]);
     }
 }

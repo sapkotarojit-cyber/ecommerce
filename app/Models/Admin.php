@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Notifications\AdminResetPasswordNotification;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -11,7 +12,7 @@ class Admin extends Authenticatable implements FilamentUser
 {
     use Notifiable;
 
-    protected $table = 'admins'; 
+    protected $table = 'admins';
 
     protected $fillable = [
         'name',
@@ -33,13 +34,11 @@ class Admin extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        return $panel->getId() === 'admin';
     }
 
     public function sendPasswordResetNotification($token): void
-{
-    $this->notify(
-        new \App\Notifications\AdminResetPasswordNotification($token)
-    );
-}
+    {
+        $this->notify(new AdminResetPasswordNotification($token));
+    }
 }
