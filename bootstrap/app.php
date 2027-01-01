@@ -15,6 +15,7 @@ return Application::configure(
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->trustProxies(at: '*');
 
         $middleware->redirectGuestsTo(
             fn (Request $request) => route('login')
