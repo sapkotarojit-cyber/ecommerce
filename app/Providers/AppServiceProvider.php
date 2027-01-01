@@ -2,20 +2,22 @@
 
 namespace App\Providers;
 
-use Filament\Auth\Http\Responses\Contracts\LogoutResponse as LogoutResponseContract;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\View;
-use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Facades\Auth;
+use App\Mail\BrevoTransport;
 use App\Models\Cart;
-use App\Models\Order;
-use App\Models\Dokan;
 use App\Models\Category;
-use App\Models\ProductVarient;
+use App\Models\Dokan;
+use App\Models\Order;
 use App\Models\Product;
+use App\Models\ProductVarient;
 use App\Observers\CatalogCacheObserver;
 use App\Observers\OrderObserver;
+use Filament\Auth\Http\Responses\Contracts\LogoutResponse as LogoutResponseContract;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,6 +34,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         URL::forceScheme('https');
+
+        Mail::extend('brevo', fn () => new BrevoTransport((string) config('services.brevo.key')));
 
         View::composer('*', function ($view) {
             $cartCount = 0;
