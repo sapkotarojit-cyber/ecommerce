@@ -21,23 +21,15 @@ class Register extends BaseRegister
 
     protected function handleRegistration(array $data): Model
     {
-        return DB::transaction(function () use ($data) {
-            if (Admin::lockForUpdate()->exists()) {
+        return DB::transaction(function () use ($data): Model {
+            if (Admin::query()->lockForUpdate()->exists()) {
                 throw new HttpException(404, 'Admin registration is closed.');
             }
 
-            $password = $data['password'];
-
-            // If App\Models\Admin casts 'password' => 'hashed', pass plain $password instead of bcrypt().
-            $casts = (new Admin())->getCasts();
-            if (($casts['password'] ?? null) !== 'hashed') {
-                $password = bcrypt($password);
-            }
-
-            return Admin::create([
-                'name' => trim($data['name']),
-                'email' => strtolower(trim($data['email'])),
-                'password' => $password,
+            return Admin::query()->create([
+                'name' => trim((string) $data['name']),
+                'email' => strtolower(trim((string) $data['email'])),
+                'password' => $data['password'],
             ]);
         });
     }
